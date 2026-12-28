@@ -52,7 +52,7 @@ If you use VS Code instead, select the `.venv` interpreter as the notebook kerne
 
    Class imbalance is handled with `class_weight="balanced"` instead of resampling.
 6. **Evaluate** the chosen model once on the test set: classification report, confusion matrix and ROC curve, plus a discussion of the decision threshold.
-7. **Interpret** the model with permutation importance and logistic regression coefficients.
+7. **Interpret** the model with permutation importance (on the training data, so the test set is used only once) and logistic regression coefficients.
 8. **Conclusions and limitations.**
 
 ## Results
@@ -66,6 +66,8 @@ Cross-validated scores on the training set (5 stratified folds, best hyperparame
 | Random forest | 0.908 ± 0.035 | 0.754 |
 | Dummy baseline | 0.500 | 0.500 |
 
+Best-of-grid CV scores are slightly optimistic, because the same folds both tune and score each model. The held-out test set gives the unbiased check.
+
 The three real models score about the same within cross-validation noise, so the simplest and most interpretable one, **logistic regression**, was chosen. On the held-out test set (56 rows, 8 of them NO) it scored:
 
 - **ROC-AUC:** 0.961
@@ -73,6 +75,8 @@ The three real models score about the same within cross-validation noise, so the
 - **NO cases:** all 8 caught, at the cost of 7 of 48 cancers being labelled NO. This is the effect of the class weighting at the default 0.5 threshold, and the notebook explains it.
 
 With only 8 NO cases in the test set, these numbers carry wide uncertainty. Read them as agreeing with the cross-validation scores, not as precise estimates.
+
+The model relies most on chronic disease, allergy, fatigue, alcohol consumption and peer pressure. Age and gender add almost nothing. No single feature dominates.
 
 ## Limitations
 
@@ -99,7 +103,7 @@ The first version of this project used a different dataset that is no longer ava
 
 ```
 Predicting_Lung_Cancer.ipynb   the analysis (committed with outputs)
-pyproject.toml / uv.lock       dependencies (pandas, scikit-learn, matplotlib; jupyter for dev)
+pyproject.toml / uv.lock       dependencies (pandas, numpy, scikit-learn, matplotlib; jupyter for dev)
 .python-version                Python 3.13
 data/                          cached dataset (git-ignored, created on first run)
 ```
