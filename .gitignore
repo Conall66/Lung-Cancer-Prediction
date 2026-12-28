@@ -1,0 +1,6 @@
+/docs
+.venv/
+data/
+.superpowers/
+.ipynb_checkpoints/
+__pycache__/
